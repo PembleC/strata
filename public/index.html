@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ece2cd">
+<title>Strata</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="terrain" aria-hidden="true"></canvas>
+<aside id="ribbon" aria-label="Sample data" hidden><p><strong>Sample data.</strong> This computer, its owner and every file are invented. <span id="ribbonMore"></span></p><a id="download" class="solid" hidden>Download for Windows</a><a id="leave" class="solid" href="./" hidden>Leave the sample</a></aside>
+<header>
+  <h1>Strata</h1>
+  <div id="sheet"><strong id="sheetName">Opening</strong><span id="sheetInfo" role="status"></span></div>
+  <form id="searchForm" role="search"><label for="q" class="vh">Search names</label><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Find a name"></form>
+  <button id="find" class="round" type="button" aria-label="Search names" aria-expanded="false"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500"/><path d="M12.700 12.700 17 17"/></svg></button>
+  <label class="vh" for="drive">Drive</label><select id="drive"></select>
+  <button id="survey" class="solid" type="button">Survey</button>
+  <button id="help" class="round" type="button" aria-label="How to read this sheet">?</button>
+</header>
+<div id="progress" aria-hidden="true"><i></i></div>
+<section id="welcome" aria-labelledby="welcomeTitle" hidden>
+  <div>
+    <h2 id="welcomeTitle">Find out what is filling this PC</h2>
+    <p class="lead">Strata measures everything on a drive and draws it as a map. Then it shows you what you could clear, in what order, and the proper way to do each.</p>
+    <p class="go"><button id="start" class="solid" type="button">Survey this PC</button><a id="sample" href="?demo=1">Look at a sample drive first</a></p>
+    <p id="past"></p>
+    <dl>
+      <div><dt>It only looks</dt><dd>Strata reads names, sizes and dates. It never opens your files and has no command to delete or move them.</dd></div>
+      <div><dt>It stays here</dt><dd>Everything stays on this PC. There is no account, and nothing is ever sent anywhere.</dd></div>
+      <div><dt>You can stop</dt><dd>The map grows while it works. Look around as it does, or stop whenever you like.</dd></div>
+    </dl>
+  </div>
+  <canvas id="cutaway" aria-hidden="true"></canvas>
+</section>
+<section id="gain" aria-label="What you could clear" hidden></section>
+<main>
+  <section id="core" aria-label="Core sample of this folder">
+    <h2 id="coreTitle">Core sample</h2>
+    <div id="coreBody"><canvas id="coreCanvas" aria-hidden="true"></canvas><div id="coreLabels"></div></div>
+  </section>
+  <section id="centre">
+    <div id="bar">
+      <nav id="crumbs" aria-label="Folder path"></nav>
+      <div class="seg" role="group" aria-label="Drawing"><button type="button" data-view="map">Map</button><button type="button" data-view="section">Section</button></div>
+      <div class="seg" role="group" aria-label="Color"><button type="button" data-colour="kind">Kind</button><button type="button" data-colour="age">Age</button></div>
+    </div>
+    <div id="frame"><canvas id="map" tabindex="0" role="application" aria-label="Map of the current folder. Arrow keys choose, Enter opens, Backspace goes up." aria-describedby="spec"></canvas><p id="blank" hidden></p></div>
+    <div id="spec" aria-live="polite">
+      <i id="specSwatch"></i>
+      <div id="specText"><strong id="specName"></strong><span id="specPath"></span><span id="specMore"></span></div>
+      <div id="specActs"><button type="button" id="open">Open</button><button type="button" id="reveal">Show in Explorer</button><button type="button" id="copy">Copy path</button></div>
+      <div id="scale" title="Areas on the map are in proportion to space on disk"><i></i><span></span></div>
+    </div>
+  </section>
+  <section id="ledger" aria-label="Lists">
+    <div id="tabs" role="tablist"></div>
+    <div id="panel" role="tabpanel" tabindex="-1"></div>
+  </section>
+</main>
+<footer><p>Everything stays on this PC. Nothing is ever sent, and none of your files are ever deleted.</p><button type="button" id="forget">Delete my saved surveys</button><a id="support" target="_blank" rel="noopener noreferrer" hidden>Support this tool</a></footer>
+<div id="tip" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<div id="gone" role="alert" hidden><div><h2>Strata has closed.</h2><p id="goneHow">Open Strata.exe again.</p><small>This page comes back by itself when it does.</small></div></div>
+<dialog id="forgetAsk" aria-labelledby="forgetTitle">
+  <h2 id="forgetTitle">Delete your saved surveys?</h2>
+  <p id="forgetWhat"></p>
+  <p>Only Strata's own notes are erased. Your files are not touched. The map on the screen stays until you close it, but Growth will have nothing to compare with.</p>
+  <form method="dialog"><button class="solid" value="yes">Delete them</button><button class="plain" value="no" autofocus>Keep them</button></form>
+</dialog>
+<dialog id="about">
+  <h2>Reading this sheet</h2>
+  <p>Every patch is a file or folder, and its area is the space it takes on the disk. Press a folder's name to go into it, or double-press anywhere inside. The core sample shows the same folder as one drill core, by kind or by age.</p>
+  <dl>
+    <div><dt>Arrows, Enter</dt><dd>choose a neighbour, go in</dd></div>
+    <div><dt>Backspace</dt><dd>go up one folder</dd></div>
+    <div><dt>Scroll</dt><dd>in and out</dd></div>
+    <div><dt>/</dt><dd>search names</dd></div>
+    <div><dt>M, C</dt><dd>map or section, kind or age</dd></div>
+    <div><dt>1 to 7</dt><dd>the lists on the right</dd></div>
+  </dl>
+  <p id="helpSample"><a href="?demo=1">Look at the sample drive</a></p>
+  <p>Sizes are what files occupy, in the same units Explorer uses. Files kept only in the cloud occupy almost nothing here and are never opened, so nothing gets downloaded. Strata reads names, sizes and dates. It has no command to delete, move or change your files. <a href="notices.txt" target="_blank" rel="noopener">Licences</a></p>
+  <form method="dialog"><button class="solid">Close</button></form>
+</dialog>
+<script src="config.js"></script>
+<script src="link.js"></script>
+<script src="geology.js"></script>
+<script src="map.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
